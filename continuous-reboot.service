@@ -1,0 +1,15 @@
+[Unit]
+Description=Continuous Reboot Service
+After=multi-user.target
+Wants=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /workspace/continuous_reboot.py
+User=root
+StandardOutput=journal
+StandardError=journal
+RemainAfterExit=no
+
+[Install]
+WantedBy=multi-user.target
